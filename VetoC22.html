@@ -1,0 +1,409 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{padding:1.25rem 0;max-width:620px;margin:0 auto;font-family:var(--font-sans)}
+.prog{display:flex;align-items:center;margin-bottom:1.75rem}
+.ps{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.ps:not(:last-child)::after{content:'';position:absolute;top:13px;left:50%;width:100%;height:1px;background:var(--color-border-tertiary);z-index:0}
+.ps.done::after{background:#1D9E75}
+.pd{width:26px;height:26px;border-radius:50%;border:1px solid var(--color-border-secondary);background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-tertiary);z-index:1;position:relative}
+.ps.active .pd{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.ps.done .pd{background:#085041;border-color:#085041;color:#9FE1CB}
+.pl{font-size:10px;color:var(--color-text-tertiary);margin-top:5px;text-align:center;line-height:1.3}
+.ps.active .pl{color:#1D9E75;font-weight:500}
+.ps.done .pl{color:#0F6E56}
+.ttl{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.sub{font-size:13px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:1.25rem}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.125rem;margin-bottom:0.625rem}
+.card.sel{border:1.5px solid #1D9E75}
+.card.clickable{cursor:pointer;transition:border-color .15s}
+.card.clickable:hover{border-color:#5DCAA5}
+.row{display:flex;align-items:center;gap:12px}
+.pico{width:32px;height:32px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.ig{background:#E1F5EE;color:#0F6E56}
+.ib{background:#E6F1FB;color:#185FA5}
+.ia{background:#FAEEDA;color:#854F0B}
+.ip{background:#FBEAF0;color:#993556}
+.ix{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.ct{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.cs{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;margin-left:6px;vertical-align:middle}
+.bg{background:#E1F5EE;color:#085041}
+.bb{background:#E6F1FB;color:#0C447C}
+.ba{background:#FAEEDA;color:#854F0B}
+.bp{background:#FBEAF0;color:#993556}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.625rem}
+.pcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:0.875rem 1rem;cursor:pointer;transition:border-color .15s}
+.pcard:hover{border-color:#5DCAA5}
+.pcard.sel{border:1.5px solid #1D9E75}
+.pn{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.pl2{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.pn2{font-size:11px;color:#1D9E75;margin-top:3px}
+.pa{font-size:11px;color:#1D9E75;display:inline-block;margin-top:5px}
+.fl{margin-bottom:0.875rem}
+.fl label{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.fl input{width:100%;font-size:14px}
+.hbtn{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#1D9E75;cursor:pointer;border:none;background:none;padding:3px 0;margin-top:2px;font-family:var(--font-sans)}
+.hbtn:hover{color:#085041}
+.hp{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.75rem;margin-top:6px;font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.hp code{font-family:var(--font-mono);font-size:11px;background:var(--color-background-primary);padding:1px 5px;border-radius:3px;color:var(--color-text-primary)}
+.hp strong{color:var(--color-text-primary);font-weight:500}
+.stp{display:flex;align-items:flex-start;gap:10px;padding:0.6rem 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.stp:last-child{border-bottom:none}
+.sn{width:20px;height:20px;border-radius:50%;background:#E1F5EE;color:#085041;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.st{font-size:13px;color:var(--color-text-primary);line-height:1.5}
+.st a{color:#1D9E75;text-decoration:none}
+.st a:hover{text-decoration:underline}
+.st code{font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:3px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.25rem;padding-top:1rem;border-top:0.5px solid var(--color-border-tertiary)}
+.btn{padding:8px 16px;font-size:13px;font-weight:500;border-radius:var(--border-radius-md);cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);transition:background .12s,transform .1s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--color-background-secondary)}
+.btn:active{transform:scale(.98)}
+.btnp{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.btnp:hover{background:#0F6E56}
+.btnp:disabled{background:#9FE1CB;border-color:#9FE1CB;cursor:not-allowed;color:#085041}
+.btndl{background:#085041;border-color:#085041;color:#9FE1CB;width:100%;justify-content:center;font-size:14px;padding:11px 16px}
+.btndl:hover{background:#0F6E56;color:#E1F5EE}
+.ok{background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:var(--border-radius-md);padding:0.75rem 1rem;font-size:13px;color:#085041;line-height:1.6;margin-top:0.75rem}
+.warn{background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:var(--border-radius-md);padding:0.75rem 1rem;font-size:12px;color:#854F0B;line-height:1.6;margin-top:0.75rem}
+.hr{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:0.75rem 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:0.875rem}
+.tag{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.tg{background:#E1F5EE;color:#085041}
+.tb{background:#E6F1FB;color:#0C447C}
+.sec-hd{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin:1rem 0 0.5rem}
+</style>
+
+<div class="w">
+<h2 class="sr-only">Private VPN setup wizard — all providers</h2>
+<div id="prog" class="prog"></div>
+<div id="main"></div>
+<div id="nav" class="nav"></div>
+</div>
+
+<script>
+const STEPS=["Path","Provider","Server info","Script","Connect"];
+let step=0,path="",vpsProvider="",openHelp={};
+let form={ip:"",user:"root",pass:"",name:"myvpn"};
+let dl=false;
+
+const VPS_PROVIDERS={
+  buyvm:{
+    name:"BuyVM / Frantech",loc:"🇱🇺 Luxembourg",price:"$3.50/mo",note:"Cheapest, crypto accepted",url:"https://buyvm.net",
+    steps:[
+      `Go to <a href="https://buyvm.net" target="_blank">buyvm.net</a> and click <strong>Sign Up</strong>. A ProtonMail address works great for privacy.`,
+      `After logging in, go to <strong>Stallion</strong> (their control panel) → <strong>Order New Service</strong> → <strong>KVM Linux VPS</strong>.`,
+      `Pick the <strong>512MB / $3.50/mo</strong> plan. Under <strong>Location</strong>, choose <strong>Luxembourg</strong>.`,
+      `Under <strong>Operating System</strong> choose <strong>Ubuntu 22.04 LTS</strong>. Set a root password and write it down.`,
+      `Complete checkout. In <strong>My Services</strong>, click your server — you'll see its <strong>IP address</strong> on that page. Wait for status "Active" (1–5 min).`
+    ]
+  },
+  njalla:{
+    name:"Njalla",loc:"🇸🇽 Sweden / Nevis",price:"~$15/mo",note:"Maximum privacy focus",url:"https://njal.la",
+    steps:[
+      `Go to <a href="https://njal.la" target="_blank">njal.la</a>. Njalla lets you sign up with just a username — no email required. They accept Monero and Bitcoin.`,
+      `Navigate to <strong>VPS</strong> in the menu and click <strong>Add</strong>. Choose the smallest plan (1 vCPU / 1GB RAM is plenty).`,
+      `Under <strong>Region</strong>, choose <strong>Stockholm</strong> or <strong>Frankfurt</strong>. Under <strong>Image</strong>, select <strong>Ubuntu 22.04</strong>.`,
+      `Set a root password. After creation, your server's <strong>IP address</strong> appears on the VPS detail page.`,
+      `Wait a minute for the server to boot (status turns green) then continue.`
+    ]
+  },
+  hosting1984:{
+    name:"1984 Hosting",loc:"🇮🇸 Iceland",price:"~$5/mo",note:"Strong constitutional protections",url:"https://1984.hosting",
+    steps:[
+      `Go to <a href="https://1984.hosting/product/vps/" target="_blank">1984.hosting</a> and click <strong>Get started</strong> on the VPS page. They accept PayPal and crypto.`,
+      `Create an account and order the <strong>Small</strong> VPS plan ($5/mo). Iceland has no mass surveillance laws.`,
+      `During setup, select <strong>Ubuntu 22.04 LTS</strong> as the operating system.`,
+      `After the order is confirmed, log into your account and go to <strong>Services → My VPS</strong>. Your <strong>IP address</strong> is shown there.`,
+      `The root password is emailed to you, or you set it during checkout. Either way, keep it handy.`
+    ]
+  }
+};
+
+const MANAGED_PROVIDERS={
+  mullvad:{
+    name:"Mullvad",loc:"🇸🇪 Sweden",note:"No account, pay with cash or crypto",url:"https://mullvad.net",color:"ib",badge:"bb",
+    steps:[
+      `Go to <a href="https://mullvad.net" target="_blank">mullvad.net</a>. Click <strong>Get started</strong>. Mullvad generates an account number — <strong>no email, no name required</strong>. Write the number down.`,
+      `Pay however you like — credit card, PayPal, Bitcoin, Monero, or even cash in an envelope. Plans are €5/mo.`,
+      `Download the <strong>Mullvad app for Windows</strong> from the same page.`,
+      `Install and open it. Enter your account number. Click <strong>Connect</strong> — it auto-picks the best server.`,
+      `Optional: go to <strong>Settings → Auto-connect</strong> and enable it so Mullvad connects on every startup.`
+    ]
+  },
+  proton:{
+    name:"Proton VPN",loc:"🇨🇭 Switzerland",note:"Free tier available, no data cap",url:"https://protonvpn.com",color:"ig",badge:"bg",
+    steps:[
+      `Go to <a href="https://protonvpn.com" target="_blank">protonvpn.com</a> and click <strong>Get Proton VPN Free</strong>. You can use any email to sign up.`,
+      `Download the <strong>Windows app</strong> and install it.`,
+      `Open the app, log in, and click <strong>Quick Connect</strong> — it picks the fastest available server automatically.`,
+      `Free tier: 3 locations (Netherlands, Japan, US), no data cap, no speed throttle. Paid tier unlocks all ~60 countries.`,
+      `Optional: go to <strong>Settings → General</strong> and enable <strong>Auto-connect</strong> and <strong>Launch on Windows startup</strong>.`
+    ]
+  }
+};
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function th(k,l){return `<button class="hbtn" onclick="toggleH('${k}')"><i class="ti ti-info-circle" style="font-size:13px" aria-hidden="true"></i> ${openHelp[k]?"Hide":"Where do I find "+l+"?"}</button>`}
+function toggleH(k){openHelp[k]=!openHelp[k];render()}
+
+function genScript(){
+  const{ip,user,pass,name}=form;
+  return `# WireGuard Private VPN — Auto Setup
+# Server: ${user}@${ip}  |  Config nickname: ${name}
+# Run: Right-click > Run with PowerShell
+
+$IP   = "${ip}"
+$USER = "${user}"
+$NAME = "${name}"
+$DEST = "$env:USERPROFILE\\Desktop\\vpn-${name}.conf"
+
+Write-Host ""
+Write-Host "  Private VPN Setup  " -ForegroundColor Cyan
+Write-Host "  Server: $USER@$IP" -ForegroundColor Gray
+Write-Host ""
+
+if (-not (Get-Command ssh -ErrorAction SilentlyContinue)) {
+  Write-Host "ERROR: SSH not found." -ForegroundColor Red
+  Write-Host "Fix: Settings > System > Optional Features > Add OpenSSH Client" -ForegroundColor Gray
+  Read-Host "Press Enter to exit"; exit 1
+}
+
+Write-Host "[1/3] Connecting to server and installing WireGuard..." -ForegroundColor Yellow
+Write-Host "      Enter your server password when prompted." -ForegroundColor Gray
+Write-Host ""
+
+ssh -o StrictHostKeyChecking=no "$USER@$IP" @"
+curl -O https://raw.githubusercontent.com/angristan/wireguard-install/master/wireguard-install.sh
+chmod +x wireguard-install.sh
+bash wireguard-install.sh
+"@
+
+Write-Host ""
+Write-Host "[2/3] Downloading your config to Desktop..." -ForegroundColor Yellow
+Write-Host "      Enter your server password again when prompted." -ForegroundColor Gray
+
+scp -o StrictHostKeyChecking=no "$USER@${IP}:/root/wg0-client-${NAME}.conf" $DEST
+
+if (Test-Path $DEST) {
+  Write-Host "      Saved: $DEST" -ForegroundColor Green
+} else {
+  Write-Host "      Config not found. Make sure the client name you entered during" -ForegroundColor Red
+  Write-Host "      WireGuard setup was exactly: ${NAME}" -ForegroundColor Red
+  Write-Host "      Fallback: scp $USER@${IP}:/root/wg0-client-*.conf $env:USERPROFILE\\Desktop\\" -ForegroundColor Gray
+}
+
+Write-Host ""
+Write-Host "[3/3] Opening WireGuard installer..." -ForegroundColor Yellow
+Start-Process "https://download.wireguard.com/windows-client/wireguard-installer.exe"
+
+Write-Host ""
+Write-Host "  Done!" -ForegroundColor Green
+Write-Host "  1. Install WireGuard (downloading now)" -ForegroundColor Gray
+Write-Host "  2. Open WireGuard > Import tunnel from file" -ForegroundColor Gray
+Write-Host "  3. Select vpn-${NAME}.conf on your Desktop" -ForegroundColor Gray
+Write-Host "  4. Click Activate" -ForegroundColor Gray
+Write-Host ""
+Read-Host "Press Enter to exit"`;
+}
+
+function maxStep(){
+  if(path==="managed") return 1;
+  if(path==="have") return 3;
+  return 4;
+}
+function canNext(){
+  if(step===0) return !!path;
+  if(step===1&&path==="new") return !!vpsProvider;
+  if(step===1&&path==="managed") return !!vpsProvider;
+  const isInfo=(path==="new"&&step===2)||(path==="have"&&step===1);
+  if(isInfo) return !!(form.ip&&form.user&&form.pass&&form.name);
+  const isScript=(path==="new"&&step===3)||(path==="have"&&step===2);
+  if(isScript) return dl;
+  return true;
+}
+function checkNav(){const b=document.getElementById("btn-next");if(b)b.disabled=!canNext();}
+
+function renderProg(){
+  const labels=path==="managed"?["Path","Provider","Connect","",""] : STEPS;
+  document.getElementById("prog").innerHTML=STEPS.map((s,i)=>`
+    <div class="ps ${i<step?"done":i===step?"active":""}">
+      <div class="pd">${i<step?'<i class="ti ti-check" style="font-size:12px"></i>':i+1}</div>
+      <div class="pl">${labels[i]||""}</div>
+    </div>`).join("");
+}
+
+function renderMain(){
+  const el=document.getElementById("main");
+
+  if(step===0){
+    el.innerHTML=`
+      <div class="ttl">How do you want to protect your privacy?</div>
+      <div class="sub">Choose your path. You can always do both — self-hosted for maximum control, managed as your backup.</div>
+      <div class="card clickable ${path==="new"?"sel":""}" onclick="path='new';vpsProvider='';render()">
+        <div class="row"><div class="pico ig"><i class="ti ti-server-2" aria-hidden="true"></i></div>
+        <div><div class="ct">Self-hosted VPN <span class="badge bg">maximum privacy</span></div>
+        <div class="cs">Rent your own server — you own all the data, zero third-party logs</div></div></div>
+      </div>
+      <div class="card clickable ${path==="have"?"sel":""}" onclick="path='have';vpsProvider='';render()">
+        <div class="row"><div class="pico ix"><i class="ti ti-server-bolt" aria-hidden="true"></i></div>
+        <div><div class="ct">I already have a VPS</div>
+        <div class="cs">Skip the signup guide, go straight to the setup script</div></div></div>
+      </div>
+      <div class="card clickable ${path==="managed"?"sel":""}" onclick="path='managed';vpsProvider='';render()">
+        <div class="row"><div class="pico ib"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
+        <div><div class="ct">Managed VPN <span class="badge bb">easier setup</span></div>
+        <div class="cs">Mullvad or Proton VPN — no server needed, just install an app</div></div></div>
+      </div>`;
+
+  } else if(step===1&&path==="new"){
+    const pvs=VPS_PROVIDERS;
+    el.innerHTML=`
+      <div class="ttl">Choose a VPS provider</div>
+      <div class="sub">All three are outside Canada and the Five Eyes intelligence alliance. Pick one — we'll walk you through signing up.</div>
+      <div class="pgrid">
+        ${Object.entries(pvs).map(([k,p])=>`
+          <div class="pcard ${vpsProvider===k?"sel":""}" onclick="vpsProvider='${k}';render()">
+            <div class="pn">${p.name}</div>
+            <div class="pl2">${p.loc} · ${p.price}</div>
+            <div class="pn2">${p.note}</div>
+            <a class="pa" href="${p.url}" target="_blank" onclick="event.stopPropagation()">Visit site ↗</a>
+          </div>`).join("")}
+        <div class="pcard ${vpsProvider==="other"?"sel":""}" onclick="vpsProvider='other';render()">
+          <div class="pn">Other provider</div>
+          <div class="pl2">🌐 Any location</div>
+          <div class="pn2">I'll find my IP and password myself</div>
+        </div>
+      </div>
+      ${vpsProvider&&vpsProvider!=="other"?`
+        <div class="card">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:.5rem">Sign-up steps for ${pvs[vpsProvider].name}</div>
+          ${pvs[vpsProvider].steps.map((s,i)=>`<div class="stp"><div class="sn">${i+1}</div><div class="st">${s}</div></div>`).join("")}
+        </div>
+        <div class="warn">Wait for your server status to show <strong>Active</strong> before continuing — it usually takes 1–5 minutes after ordering.</div>
+      `:""}
+      ${vpsProvider==="other"?`<div class="ok" style="margin-top:.5rem">No problem — on the next screen we'll ask for your server's IP, username, and password. Find these in your provider's dashboard or welcome email.</div>`:""}`;
+
+  } else if(step===1&&path==="managed"){
+    const mp=MANAGED_PROVIDERS;
+    el.innerHTML=`
+      <div class="ttl">Choose a managed VPN</div>
+      <div class="sub">No server needed — just install an app. Both providers have strong no-log policies verified by independent audits.</div>
+      <div class="pgrid">
+        ${Object.entries(mp).map(([k,p])=>`
+          <div class="pcard ${vpsProvider===k?"sel":""}" onclick="vpsProvider='${k}';render()">
+            <div class="pn">${p.name}</div>
+            <div class="pl2">${p.loc}</div>
+            <div class="pn2">${p.note}</div>
+            <a class="pa" href="${p.url}" target="_blank" onclick="event.stopPropagation()">Visit site ↗</a>
+          </div>`).join("")}
+      </div>
+      ${vpsProvider?`
+        <div class="card" style="margin-top:.25rem">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:.5rem">Setup steps for ${mp[vpsProvider].name}</div>
+          ${mp[vpsProvider].steps.map((s,i)=>`<div class="stp"><div class="sn">${i+1}</div><div class="st">${s}</div></div>`).join("")}
+        </div>
+        <div class="ok"><i class="ti ti-check" aria-hidden="true"></i> That's everything for ${mp[vpsProvider].name}. Consider also setting up a self-hosted VPN for maximum privacy — go back and choose "Self-hosted VPN" to start that.</div>
+      `:""}`;
+
+  } else if((step===2&&path==="new")||(step===1&&path==="have")){
+    el.innerHTML=`
+      <div class="ttl">Your server details</div>
+      <div class="sub">Fill in the info from your VPS dashboard. Nothing is sent anywhere — this only generates a local script file.</div>
+      <div class="card">
+        <div class="fl">
+          <label>Server IP address</label>
+          <input type="text" placeholder="e.g. 198.51.100.42" value="${esc(form.ip)}" oninput="form.ip=this.value;checkNav()">
+          ${th("ip","this")}
+          ${openHelp.ip?`<div class="hp">Log into your VPS dashboard and open your server's detail page. The <strong>IP address</strong> looks like <code>198.51.100.42</code> — four groups of numbers. It may also be in your provider's welcome email.</div>`:""}
+        </div>
+        <hr class="hr">
+        <div class="fl">
+          <label>Username</label>
+          <input type="text" placeholder="root" value="${esc(form.user)}" oninput="form.user=this.value;checkNav()">
+          ${th("user","this")}
+          ${openHelp.user?`<div class="hp">Almost always <code>root</code> for a fresh VPS — leave it as-is unless your provider told you otherwise. BuyVM, Njalla, and 1984 Hosting all use <code>root</code> by default.</div>`:""}
+        </div>
+        <hr class="hr">
+        <div class="fl">
+          <label>Root password</label>
+          <input type="password" placeholder="Your server root password" value="${esc(form.pass)}" oninput="form.pass=this.value;checkNav()">
+          ${th("pass","this")}
+          ${openHelp.pass?`<div class="hp">This is the <strong>password you set when creating the server</strong>, not your VPS account login. For BuyVM/Njalla you set it during checkout. 1984 Hosting emails it to you.<br><br>When the script asks for it, type it and press Enter — the cursor won't move, that's normal.</div>`:""}
+        </div>
+        <hr class="hr">
+        <div class="fl" style="margin-bottom:0">
+          <label>Nickname for this VPN <span style="font-weight:400;opacity:.6">(letters + numbers only)</span></label>
+          <input type="text" placeholder="myvpn" value="${esc(form.name)}" oninput="form.name=this.value.replace(/[^a-z0-9_]/gi,'');this.value=form.name;checkNav()">
+          ${th("name","this")}
+          ${openHelp.name?`<div class="hp">Just a label for your config file — name it anything: <code>home</code>, <code>canada</code>, <code>private</code>. No spaces.<br><br>During the WireGuard setup on your server it will ask for a <strong>client name</strong> — type <strong>this exact value</strong> so the script can find the file.</div>`:""}
+        </div>
+      </div>`;
+    setTimeout(checkNav,50);
+
+  } else if((step===3&&path==="new")||(step===2&&path==="have")){
+    el.innerHTML=`
+      <div class="ttl">Download and run your setup script</div>
+      <div class="sub">This script connects to your server, installs WireGuard, and saves your config file to your Desktop automatically.</div>
+      <button class="btn btndl" onclick="doDownload()"><i class="ti ti-download" style="font-size:16px" aria-hidden="true"></i> Download setup-vpn.ps1</button>
+      ${dl?`<div class="ok" style="margin-top:.75rem"><i class="ti ti-check" aria-hidden="true"></i> Downloaded. Follow the steps below.</div>`:""}
+      <div class="card" style="margin-top:.875rem">
+        <div class="stp"><div class="sn">1</div><div class="st">Find <code>setup-vpn.ps1</code> in your <strong>Downloads</strong> folder</div></div>
+        <div class="stp"><div class="sn">2</div><div class="st"><strong>Right-click</strong> the file → <strong>Run with PowerShell</strong></div></div>
+        <div class="stp"><div class="sn">3</div><div class="st">If Windows blocks it, click <strong>Open</strong> or <strong>Run anyway</strong></div></div>
+        <div class="stp"><div class="sn">4</div><div class="st">Enter your server password <strong>twice</strong> when prompted — cursor won't move, that's normal</div></div>
+        <div class="stp"><div class="sn">5</div><div class="st">During WireGuard setup it asks for a <strong>client name</strong> — type exactly: <code>${esc(form.name)}</code></div></div>
+        <div class="stp"><div class="sn">6</div><div class="st">When done, <code>vpn-${esc(form.name)}.conf</code> will appear on your <strong>Desktop</strong></div></div>
+      </div>
+      <div class="warn">If PowerShell says "scripts are disabled": open PowerShell as Administrator and run <code>Set-ExecutionPolicy RemoteSigned</code></div>`;
+
+  } else if((step===4&&path==="new")||(step===3&&path==="have")){
+    el.innerHTML=`
+      <div class="ttl">Connect to your VPN</div>
+      <div class="sub">The script already opened the WireGuard installer. Once installed, import your config and you're live.</div>
+      <div class="card">
+        <div class="stp"><div class="sn">1</div><div class="st">Install WireGuard — installer is in your Downloads, or get it at <a href="https://wireguard.com/install" target="_blank">wireguard.com/install</a></div></div>
+        <div class="stp"><div class="sn">2</div><div class="st">Open the <strong>WireGuard</strong> app from your Start menu</div></div>
+        <div class="stp"><div class="sn">3</div><div class="st">Click <strong>Import tunnel(s) from file</strong> → select <code>vpn-${esc(form.name)}.conf</code> from your Desktop</div></div>
+        <div class="stp"><div class="sn">4</div><div class="st">Click <strong>Activate</strong> — your VPN is on</div></div>
+        <div class="stp"><div class="sn">5</div><div class="st">Optional: enable <strong>Launch on startup</strong> and <strong>Auto-connect</strong> in WireGuard settings</div></div>
+      </div>
+      <div class="ok"><i class="ti ti-shield-check" style="font-size:14px;vertical-align:-2px" aria-hidden="true"></i> Done. Your traffic routes through your private server. No company has your logs — because there are none.</div>
+      <div class="tags">
+        <span class="tag tg"><i class="ti ti-check" aria-hidden="true"></i> Zero-log server</span>
+        <span class="tag tg"><i class="ti ti-check" aria-hidden="true"></i> Outside Five Eyes</span>
+        <span class="tag tg"><i class="ti ti-check" aria-hidden="true"></i> You own the server</span>
+        <span class="tag tb"><i class="ti ti-shield" aria-hidden="true"></i> Add Mullvad/Proton as backup</span>
+      </div>`;
+  }
+}
+
+function renderNav(){
+  const el=document.getElementById("nav");
+  const last=step===maxStep();
+  el.innerHTML=`
+    ${step>0?`<button class="btn" onclick="go(-1)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>`:`<div></div>`}
+    ${!last
+      ?`<button class="btn btnp" id="btn-next" onclick="go(1)" ${canNext()?"":"disabled"}>
+          ${step===0?"Let's go":((path==="new"&&step===3)||(path==="have"&&step===2))?"Next: connect":"Next"} <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </button>`
+      :`<button class="btn btnp" onclick="sendPrompt('I finished the VPN setup wizard. Can you help me verify my VPN is working and that my IP address has changed?')">Verify it's working ↗</button>`}`;
+}
+
+function doDownload(){
+  const blob=new Blob([genScript()],{type:"text/plain"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="setup-vpn.ps1";a.click();
+  URL.revokeObjectURL(url);
+  dl=true;render();
+}
+
+function go(d){
+  step=Math.max(0,Math.min(maxStep(),step+d));
+  openHelp={};render();
+}
+
+function render(){renderProg();renderMain();renderNav();}
+render();
+</script>
